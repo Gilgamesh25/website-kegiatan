@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#007bff">
+    <title>Kegiatan Kampung Lali Gadget</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        secondary: {
+                            50: '#fdf4ff',
+                            100: '#fae8ff',
+                            200: '#f5d0fe',
+                            300: '#f0abfc',
+                            400: '#e879f9',
+                            500: '#d946ef',
+                            600: '#c026d3',
+                            700: '#a21caf',
+                            800: '#86198f',
+                            900: '#701a75',
+                            950: '#4a044e'
+                        },
+                        accent: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                            950: '#422006'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['Poppins', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out',
+                        'slide-in-left': 'slideInLeft 0.5s ease-out',
+                        'slide-in-right': 'slideInRight 0.5s ease-out',
+                        'bounce-in': 'bounceIn 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.3)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(14, 165, 233, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(14, 165, 233, 0.8)' }
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+                        'medium': '0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                        'hard': '0 10px 40px -10px rgba(0, 0, 0, 0.15), 0 2px 10px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 20px rgba(14, 165, 233, 0.3)',
+                        'glow-lg': '0 0 40px rgba(14, 165, 233, 0.4)'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 shadow-lg backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="index.html" class="flex items-center space-x-1 sm:space-x-2 text-white hover:text-primary-400 transition-colors duration-300">
+                    <i class="fas fa-newspaper text-lg sm:text-2xl text-primary-400"></i>
+                    <span class="text-lg sm:text-xl font-bold bg-gradient-to-r from-primary-400 to-purple-400 bg-clip-text text-transparent">KLG</span>
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden text-white hover:text-primary-400 transition-colors duration-300 p-2 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+                
+                <!-- Desktop menu -->
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="index.html" class="text-white hover:text-primary-400 transition-colors duration-300 font-medium relative group">
+                        Beranda
+                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary-400 to-purple-400 transform scale-x-100 transition-transform duration-300"></span>
+                    </a>
+                    <a href="video.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-300 font-medium relative group">
+                        Video
+                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary-400 to-purple-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                    </a>
+                    <a href="tentang.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-300 font-medium relative group">
+                        Tentang
+                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary-400 to-purple-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="md:hidden hidden bg-slate-800/95 backdrop-blur-md rounded-lg mt-2 p-4 space-y-1 border border-slate-700/50">
+                <a href="index.html" class="block text-white hover:text-primary-400 transition-colors duration-300 font-medium py-3 px-3 rounded-lg hover:bg-white/10">Beranda</a>
+                <a href="video.html" class="block text-gray-300 hover:text-primary-400 transition-colors duration-300 font-medium py-3 px-3 rounded-lg hover:bg-white/10">Video</a>
+                <a href="tentang.html" class="block text-gray-300 hover:text-primary-400 transition-colors duration-300 font-medium py-3 px-3 rounded-lg hover:bg-white/10">Tentang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Three.js Background -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <canvas id="threejs-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 sm:mb-6 animate-fade-in leading-tight">
+                    <span class="bg-gradient-to-r from-primary-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Portal Kegiatan Kampung Lali Gadget
+                    </span>
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 mb-6 sm:mb-8 animate-slide-up max-w-3xl mx-auto leading-relaxed px-2">
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center animate-slide-up px-4">
+                    <a href="#video-highlight" class="group bg-gradient-to-r from-primary-500 to-purple-600 hover:from-primary-600 hover:to-purple-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl shadow-lg w-full sm:w-auto text-center">
+                        <i class="fas fa-arrow-down mr-2 group-hover:animate-bounce"></i>
+                        Lihat Video Terbaru
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow">
+            <div class="w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/50 rounded-full flex justify-center">
+                <div class="w-1 h-2 sm:h-3 bg-white/50 rounded-full mt-1 sm:mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Highlight Section -->
+    <section id="video-highlight" class="py-12 sm:py-16 bg-gradient-to-br from-slate-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <div class="text-center mb-8 sm:mb-12">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
+                    <i class="fas fa-video text-red-500 mr-2 sm:mr-3 text-lg sm:text-xl"></i>
+                    <span class="bg-gradient-to-r from-primary-600 to-purple-600 bg-clip-text text-transparent">
+                        Video Terbaru
+                    </span>
+                </h2>
+                <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto px-4">
+                    Nikmati koleksi video menarik dari berbagai kegiatan
+                </p>
+            </div>
+            
+            <!-- Featured Videos Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Video 1: YouTube -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://via.placeholder.com/400x250/ff0000/ffffff?text=YouTube+Video+1" class="w-full h-48 sm:h-56 object-cover group-hover:scale-110 transition-transform duration-700" alt="Video 1">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="absolute top-3 right-3">
+                                <span class="bg-red-600 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                    <i class="fab fa-youtube mr-1"></i>YouTube
+                                </span>
+                            </div>
+                            <a href="video.html" class="bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white px-4 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 flex items-center">
+                                <i class="fas fa-play mr-2"></i>
+                                Tonton Video
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors duration-300 leading-tight">
+                            Workshop Pendidikan Tradisional
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">Kegiatan workshop menarik untuk guru dan siswa...</p>
+                        <div class="flex items-center text-gray-500 text-xs">
+                            <i class="fas fa-calendar mr-2 text-primary-500"></i>
+                            15 Desember 2024
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video 2: Instagram -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://via.placeholder.com/400x250/e1306c/ffffff?text=Instagram+Reel+1" class="w-full h-48 sm:h-56 object-cover group-hover:scale-110 transition-transform duration-700" alt="Video 2">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="absolute top-3 right-3">
+                                <span class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                    <i class="fab fa-instagram mr-1"></i>Instagram
+                                </span>
+                            </div>
+                            <a href="video.html" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-4 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 flex items-center">
+                                <i class="fas fa-play mr-2"></i>
+                                Lihat Reel
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-pink-600 transition-colors duration-300 leading-tight">
+                            Throwback Elingpiade 2025
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">Kesan dan pesan dari acara Elingpiade yang sukses...</p>
+                        <div class="flex items-center text-gray-500 text-xs">
+                            <i class="fas fa-calendar mr-2 text-primary-500"></i>
+                            14 Desember 2024
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video 3: YouTube -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://via.placeholder.com/400x250/ff0000/ffffff?text=YouTube+Video+2" class="w-full h-48 sm:h-56 object-cover group-hover:scale-110 transition-transform duration-700" alt="Video 3">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="absolute top-3 right-3">
+                                <span class="bg-red-600 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                    <i class="fab fa-youtube mr-1"></i>YouTube
+                                </span>
+                            </div>
+                            <a href="video.html" class="bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white px-4 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 flex items-center">
+                                <i class="fas fa-play mr-2"></i>
+                                Tonton Video
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors duration-300 leading-tight">
+                            Perjalanan Kampung Lali Gadget
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">Dokumentasi perjalanan dan pencapaian kami...</p>
+                        <div class="flex items-center text-gray-500 text-xs">
+                            <i class="fas fa-calendar mr-2 text-primary-500"></i>
+                            13 Desember 2024
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video 4: Instagram -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden">
+                    <div class="relative overflow-hidden">
+                        <img src="https://via.placeholder.com/400x250/e1306c/ffffff?text=Instagram+Reel+2" class="w-full h-48 sm:h-56 object-cover group-hover:scale-110 transition-transform duration-700" alt="Video 4">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="absolute top-3 right-3">
+                                <span class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                    <i class="fab fa-instagram mr-1"></i>Instagram
+                                </span>
+                            </div>
+                            <a href="video.html" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-4 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 flex items-center">
+                                <i class="fas fa-play mr-2"></i>
+                                Lihat Reel
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-pink-600 transition-colors duration-300 leading-tight">
+                            Kenangan Masa Kecil
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-3">Cerita inspiratif tentang masa kecil di KLG...</p>
+                        <div class="flex items-center text-gray-500 text-xs">
+                            <i class="fas fa-calendar mr-2 text-primary-500"></i>
+                            12 Desember 2024
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View All Videos Button -->
+            <div class="text-center mt-8 sm:mt-12">
+                <a href="video.html" class="inline-flex items-center bg-gradient-to-r from-primary-500 to-purple-600 hover:from-primary-600 hover:to-purple-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-video mr-2"></i>
+                    Lihat Semua Video
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <div class="sm:col-span-2 lg:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4 sm:mb-6">
+                        <i class="fas fa-newspaper text-2xl sm:text-3xl text-primary-400"></i>
+                        <span class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-primary-400 to-purple-400 bg-clip-text text-transparent">KLG News</span>
+                    </div>
+                    <p class="text-gray-300 text-sm sm:text-base lg:text-lg leading-relaxed mb-4 sm:mb-6 max-w-md">
+                        Portal berita terpercaya yang menyajikan informasi terkini dan akurat untuk masyarakat dengan teknologi terkini.
+                    </p>
+                    <div class="flex space-x-3 sm:space-x-4">
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-primary-600 hover:bg-primary-700 rounded-full flex items-center justify-center transition-colors duration-300 group">
+                            <i class="fab fa-facebook text-white text-sm sm:text-base group-hover:scale-110 transition-transform duration-300"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-blue-500 hover:bg-blue-600 rounded-full flex items-center justify-center transition-colors duration-300 group">
+                            <i class="fab fa-twitter text-white text-sm sm:text-base group-hover:scale-110 transition-transform duration-300"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 rounded-full flex items-center justify-center transition-colors duration-300 group">
+                            <i class="fab fa-instagram text-white text-sm sm:text-base group-hover:scale-110 transition-transform duration-300"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 sm:w-10 sm:h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition-colors duration-300 group">
+                            <i class="fab fa-youtube text-white text-sm sm:text-base group-hover:scale-110 transition-transform duration-300"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-white">Menu</h5>
+                    <ul class="space-y-2 sm:space-y-3">
+                        <li><a href="index.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-300 flex items-center group text-sm sm:text-base">
+                            <i class="fas fa-home mr-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            Beranda
+                        </a></li>
+                        <li><a href="video.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-300 flex items-center group text-sm sm:text-base">
+                            <i class="fas fa-video mr-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            Video
+                        </a></li>
+                        <li><a href="tentang.html" class="text-gray-300 hover:text-primary-400 transition-colors duration-300 flex items-center group text-sm sm:text-base">
+                            <i class="fas fa-info-circle mr-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            Tentang
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 text-white">Kontak</h5>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex items-center text-gray-300 hover:text-primary-400 transition-colors duration-300 group">
+                            <i class="fas fa-envelope mr-2 sm:mr-3 text-primary-400 group-hover:scale-110 transition-transform duration-300 text-sm sm:text-base"></i>
+                            <span class="text-sm sm:text-base">info@klgnews.com</span>
+                        </div>
+                        <div class="flex items-center text-gray-300 hover:text-primary-400 transition-colors duration-300 group">
+                            <i class="fas fa-phone mr-2 sm:mr-3 text-primary-400 group-hover:scale-110 transition-transform duration-300 text-sm sm:text-base"></i>
+                            <span class="text-sm sm:text-base">+62 123 456 7890</span>
+                        </div>
+                        <div class="flex items-center text-gray-300 hover:text-primary-400 transition-colors duration-300 group">
+                            <i class="fas fa-map-marker-alt mr-2 sm:mr-3 text-primary-400 group-hover:scale-110 transition-transform duration-300 text-sm sm:text-base"></i>
+                            <span class="text-sm sm:text-base">Jakarta, Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 sm:mt-12 pt-6 sm:pt-8">
+                <div class="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+                    <p class="text-gray-400 text-center sm:text-left text-sm sm:text-base">
+                        &copy; 2024 KLG News. All rights reserved.
+                    </p>
+                    <div class="flex flex-wrap justify-center sm:justify-end space-x-4 sm:space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors duration-300 text-sm sm:text-base">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors duration-300 text-sm sm:text-base">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors duration-300 text-sm sm:text-base">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    
+</body>
+</html>
